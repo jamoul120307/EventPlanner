@@ -18,7 +18,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BooleanSupplier;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Exercises the real Swing controls, real OCSF server and real MySQL together. */
 @EnabledIfSystemProperty(named="eventplanner.gui", matches="true")
 class PrototypeGuiTest {
     private SupplierView view;

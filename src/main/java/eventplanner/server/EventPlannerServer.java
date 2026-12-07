@@ -8,7 +8,6 @@ import ocsf.server.ConnectionToClient;
 import java.io.IOException;
 import java.util.logging.Logger;
 
-/** Control/communication tier. The desktop client never connects directly to MySQL. */
 public final class EventPlannerServer extends AbstractServer {
     private static final Logger LOG = Logger.getLogger(EventPlannerServer.class.getName());
     private final SupplierController controller;

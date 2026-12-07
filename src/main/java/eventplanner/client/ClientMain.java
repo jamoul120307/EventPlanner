@@ -9,7 +9,6 @@ public class ClientMain {
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception exception) {
-            // Swing's default look and feel can still display the application.
         }
     }
 

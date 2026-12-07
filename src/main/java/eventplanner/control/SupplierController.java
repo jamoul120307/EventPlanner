@@ -6,7 +6,6 @@ import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/** Checks contact data before saving it. */
 public final class SupplierController {
     private static final Logger LOG = Logger.getLogger(SupplierController.class.getName());
     private final SupplierDAO supplierDAO;
@@ -38,7 +37,6 @@ public final class SupplierController {
         return Response.ok(request.id(), "פרטי הקשר נשמרו בהצלחה.", supplierDAO.findAll());
     }
 
-    /** Also used for immediate client feedback; server always checks independently. */
     public static String validate(ContactUpdate contact) {
         if (contact == null || contact.supplierId() <= 0) return "יש לבחור ספק תקין.";
         if (empty(contact.contactName()) || contact.contactName().strip().length() > 100) return "הזינו שם איש קשר (עד 100 תווים).";

@@ -10,7 +10,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-/** Entity tier: server-only JDBC connection factory. A connection per operation. */
 public final class Database {
     private final String url;
     private final String user;

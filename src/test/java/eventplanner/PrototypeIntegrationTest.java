@@ -11,7 +11,6 @@ import java.net.ServerSocket;
 import java.util.concurrent.TimeUnit;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Real TCP + course OCSF + real MySQL. Explicit opt-in avoids touching unrelated databases. */
 @EnabledIfSystemProperty(named="eventplanner.integration", matches="true")
 class PrototypeIntegrationTest {
     private Response send(EventPlannerClient client, Request request) throws Exception { return client.sendRequest(request).get(15, TimeUnit.SECONDS); }
@@ -29,7 +28,7 @@ class PrototypeIntegrationTest {
             Response saved = send(firstClient, Request.update(update)); assertTrue(saved.success());
             Supplier fresh = saved.suppliers().stream().filter(s -> s.id() == update.supplierId()).findFirst().orElseThrow();
             assertEquals("052-765-4321", fresh.phone()); assertEquals("בדיקת שמירה ' SQL", fresh.contactName());
-            assertEquals("saved@example.com", dao.findAll().get(0).email()); // Independent JDBC read.
+            assertEquals("saved@example.com", dao.findAll().get(0).email());
             assertEquals(Response.Code.VALIDATION_ERROR, send(firstClient, Request.update(new ContactUpdate(fresh.id(), fresh.contactName(), "abc", fresh.email(), fresh.address()))).code());
             assertEquals(Response.Code.NOT_FOUND, send(firstClient, Request.update(new ContactUpdate(999999, "לא קיים", "0501234567", "firstClient@example.com", "כתובת"))).code());
             firstClient.closeConnection(); secondClient.closeConnection(); server.close();

@@ -7,7 +7,6 @@ import java.io.IOException;
 import java.util.UUID;
 import java.util.concurrent.*;
 
-/** Correlates asynchronous OCSF callbacks to requests without blocking the Swing EDT. */
 public final class EventPlannerClient extends AbstractClient {
     private final ConcurrentMap<UUID, CompletableFuture<Response>> pendingResponses = new ConcurrentHashMap<>();
     private volatile Runnable disconnected = () -> { };

@@ -158,7 +158,6 @@ public class SupplierView extends BaseView {
         runInBackground(() -> client.sendRequest(Request.update(update)).get(15, TimeUnit.SECONDS));
     }
 
-    // Network requests run off the Swing thread so the window stays responsive.
     private void runInBackground(Callable<Response> task) {
         busy = true;
         statusLabel.setText("מתבצעת פנייה לשרת...");
@@ -238,7 +237,6 @@ public class SupplierView extends BaseView {
             try {
                 oldClient.closeConnection();
             } catch (IOException exception) {
-                // The connection may already have been closed by the server.
             }
         }
     }
