@@ -1,4 +1,4 @@
-package eventplanner.protocol;
+package client;
 
 import java.io.Serializable;
 

@@ -1,6 +1,5 @@
-package eventplanner.client;
+package client;
 
-import eventplanner.boundary.SupplierView;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 

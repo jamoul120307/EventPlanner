@@ -1,6 +1,5 @@
-package eventplanner.boundary;
+package client;
 
-import eventplanner.protocol.Response;
 import javax.swing.JFrame;
 
 public abstract class BaseView extends JFrame {

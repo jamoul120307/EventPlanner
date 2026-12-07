@@ -1,9 +1,6 @@
-package eventplanner.boundary;
+package client;
 
-import eventplanner.client.EventPlannerClient;
-import eventplanner.control.SupplierController;
-import eventplanner.entity.Supplier;
-import eventplanner.protocol.*;
+import server.SupplierController;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;

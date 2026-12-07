@@ -20,17 +20,20 @@ The local database uses port `3307`. Its files are in `.runtime/mysql-data`. Con
 
 ## Source code
 
-Open `pom.xml` in IntelliJ as a Maven project. Java code is in `src/main/java/eventplanner`:
+Open `pom.xml` in IntelliJ as a Maven project. The main Java source root has only three packages:
 
-- `boundary/SupplierView.java`: supplier table and contact editor.
-- `client/EventPlannerClient.java`: client communication through OCSF.
-- `server/EventPlannerServer.java`: receiving requests and sending responses.
-- `control/SupplierController.java`: input validation and request handling.
-- `entity/SupplierDAO.java`: MySQL select and update statements.
-- `entity/Database.java`: database configuration and JDBC connections.
-- `protocol`: serializable request and response objects.
+```text
+src/main/java/
+  client/
+  server/
+  ocsf/
+```
 
-`ClientMain` starts the client; `ServerMain` starts the server. `database/schema.sql` creates the supplier table and six sample records. The three required OCSF framework classes are in `ocsf`, with their original author and license notices retained as line comments.
+- `client`: `ClientMain`, `EventPlannerClient`, `BaseView`, `SupplierView`, and the shared `Supplier`, `ContactUpdate`, `Request` and `Response` data classes.
+- `server`: `ServerMain`, `EventPlannerServer`, `SupplierController`, `SupplierDAO` and `Database`.
+- `ocsf`: the supplied `AbstractClient`, `AbstractServer` and `ConnectionToClient` framework classes.
+
+The shared message classes live in `client` and are imported by the server. `ClientMain` starts the GUI; `ServerMain` starts the OCSF server. The GUI sends supplier requests through OCSF, and the server accesses MySQL using `SupplierDAO`. `database/schema.sql` creates the table and six sample records. The framework's original author and license notices are retained as line comments.
 
 ## Building and testing
 

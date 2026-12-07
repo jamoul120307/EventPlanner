@@ -1,4 +1,4 @@
-package eventplanner.entity;
+package client;
 
 import java.io.Serializable;
 

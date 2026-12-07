@@ -1,11 +1,9 @@
-package eventplanner;
+package client;
 
-import eventplanner.boundary.SupplierView;
-import eventplanner.client.ClientMain;
-import eventplanner.control.SupplierController;
-import eventplanner.entity.*;
-import eventplanner.protocol.ContactUpdate;
-import eventplanner.server.EventPlannerServer;
+import server.SupplierController;
+import server.Database;
+import server.SupplierDAO;
+import server.EventPlannerServer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import javax.imageio.ImageIO;

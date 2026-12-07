@@ -1,7 +1,4 @@
-package eventplanner.server;
-
-import eventplanner.control.SupplierController;
-import eventplanner.entity.*;
+package server;
 
 public final class ServerMain {
     private ServerMain() { }

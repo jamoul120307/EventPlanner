@@ -1,6 +1,5 @@
-package eventplanner.protocol;
+package client;
 
-import eventplanner.entity.Supplier;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package eventplanner.entity;
+package server;
 
 import java.io.IOException;
 import java.io.Reader;

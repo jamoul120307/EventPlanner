@@ -1,8 +1,7 @@
-package eventplanner.server;
+package server;
 
-import eventplanner.control.SupplierController;
-import eventplanner.protocol.Request;
-import eventplanner.protocol.Response;
+import client.Request;
+import client.Response;
 import ocsf.server.AbstractServer;
 import ocsf.server.ConnectionToClient;
 import java.io.IOException;

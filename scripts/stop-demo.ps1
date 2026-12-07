@@ -4,7 +4,7 @@ $serverPidFile = Join-Path $runtime 'server-process.pid'
 if (Test-Path -LiteralPath $serverPidFile) {
     $serverProcessId = [int](Get-Content -LiteralPath $serverPidFile)
     $process = Get-CimInstance Win32_Process -Filter "ProcessId = $serverProcessId" -ErrorAction SilentlyContinue
-    if ($process -and $process.CommandLine -like '*eventplanner.server.ServerMain*' -and $process.CommandLine -like "*$ProjectRoot*") { Stop-Process -Id $serverProcessId }
+    if ($process -and $process.CommandLine -like '*server.ServerMain*' -and $process.CommandLine -like "*$ProjectRoot*") { Stop-Process -Id $serverProcessId }
 }
 $asciiRoot = Get-AsciiProjectRoot
 $mysqlAdmin = Join-Path $asciiRoot 'tools\mysql-8.4.13.1-winx64\bin\mysqladmin.exe'

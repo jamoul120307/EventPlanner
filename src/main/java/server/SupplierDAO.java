@@ -1,6 +1,7 @@
-package eventplanner.entity;
+package server;
 
-import eventplanner.protocol.ContactUpdate;
+import client.ContactUpdate;
+import client.Supplier;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

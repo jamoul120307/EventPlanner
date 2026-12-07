@@ -1,7 +1,5 @@
-package eventplanner.client;
+package client;
 
-import eventplanner.protocol.Request;
-import eventplanner.protocol.Response;
 import ocsf.client.AbstractClient;
 import java.io.IOException;
 import java.util.UUID;

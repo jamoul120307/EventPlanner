@@ -1,10 +1,10 @@
-package eventplanner;
+package server;
 
-import eventplanner.client.EventPlannerClient;
-import eventplanner.control.SupplierController;
-import eventplanner.entity.*;
-import eventplanner.protocol.*;
-import eventplanner.server.EventPlannerServer;
+import client.EventPlannerClient;
+import client.Supplier;
+import client.ContactUpdate;
+import client.Request;
+import client.Response;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import java.net.ServerSocket;
