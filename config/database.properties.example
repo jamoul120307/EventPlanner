@@ -1,5 +1,0 @@
-# Copy to database.properties for an existing MySQL installation.
-# Environment variables EVENTPLANNER_DB_URL / USER / PASSWORD override this file.
-db.url=jdbc:mysql://127.0.0.1:3306/eventplanner?connectTimeout=5000&socketTimeout=10000&characterEncoding=UTF-8
-db.user=eventplanner
-db.password=replace-with-your-local-password

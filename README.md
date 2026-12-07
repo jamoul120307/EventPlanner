@@ -1,57 +1,42 @@
 # EventPlanner - Assignment 2, Part D, Group 7
 
-A Java Swing prototype with an OCSF server and a MySQL database. It lists six suppliers, lets the user select a supplier and edit contact details, sends the update to the server, and displays the updated list.
+Java Swing client, OCSF server and MySQL database. The prototype lists six suppliers and lets you select a supplier, edit contact details, save them through the server, and refresh the list.
 
-## Running the application
+## Run
 
-1. Open this folder in File Explorer and double-click `Start EventPlanner.cmd`.
-2. Click **Sign in** to connect to the server. The default address is `127.0.0.1`, port `5555`.
-3. Select a supplier, edit the contact name, phone, email or address, and click **save contact details**.
-4. Click **Refresh** to reload the supplier list from the server.
+1. Double-click `Start EventPlanner.cmd`.
+2. Click **Sign in** to connect to `127.0.0.1`, port `5555`.
+3. Select a supplier, edit the contact fields, and click **save contact details**.
+4. Click **Refresh** to reload the saved data.
 5. Close the client and run `Stop EventPlanner.cmd` when finished.
 
-Supplier data is fictional and remains saved between runs. Selecting another supplier or refreshing replaces the form contents, so save changes first. The Sign in button opens the server connection; the prototype has no account authentication.
+The Sign in button connects to the server; it does not authenticate an account. Supplier data is fictional. Save changes before selecting another supplier or refreshing.
 
-## Requirements
+## Build
 
-JDK 17 or later. Maven is required to build the application if `target/EventPlanner.jar` is missing. The scripts also detect the JDK bundled with IntelliJ under the local Programs folder. On the first run, the official MySQL distribution is downloaded if it is not already in `tools`. The first build needs internet access to download Maven dependencies.
-
-The local database uses port `3307`. Its files are in `.runtime/mysql-data`. Connection settings are generated in `config/database.properties` with random local passwords. Passwords and database files are excluded from Git by `.gitignore`.
-
-## Source code
-
-Open `pom.xml` in IntelliJ as a Maven project. The main Java source root has only three packages:
-
-```text
-src/main/java/
-  client/
-  server/
-  ocsf/
-```
-
-- `client`: `ClientMain`, `EventPlannerClient`, `BaseView`, `SupplierView`, and the shared `Supplier`, `ContactUpdate`, `Request` and `Response` data classes.
-- `server`: `ServerMain`, `EventPlannerServer`, `SupplierController`, `SupplierDAO` and `Database`.
-- `ocsf`: the supplied `AbstractClient`, `AbstractServer` and `ConnectionToClient` framework classes.
-
-The shared message classes live in `client` and are imported by the server. `ClientMain` starts the GUI; `ServerMain` starts the OCSF server. The GUI sends supplier requests through OCSF, and the server accesses MySQL using `SupplierDAO`. `database/schema.sql` creates the table and six sample records. The framework's original author and license notices are retained as line comments.
-
-## Building and testing
+Requires JDK 17 or later. Maven is needed if the JAR has not been built. The first build downloads its dependencies; the first launch downloads official MySQL if it is missing.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
-powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
 ```
 
-To include the GUI test:
+The runnable file is `target/EventPlanner.jar`.
 
-```powershell
-mvn test -Deventplanner.integration=true -Deventplanner.gui=true
-```
+## Files
 
-Integration tests use real MySQL, check saving and reading after a server restart, and restore the supplier's contact details afterward. Run them against the demonstration database only.
+- `src/main/java/client`: desktop interface, OCSF client and shared message objects.
+- `src/main/java/server`: OCSF server, validation and database access.
+- `src/main/java/ocsf`: supplied networking framework.
+- `database/schema.sql`: supplier table and six sample suppliers.
+- `scripts`: the build, startup, shutdown and local database scripts used by the launchers.
+- `config/database.properties`: generated local connection settings, excluded from Git.
+- `.runtime`: saved database files and service logs, excluded from Git.
+- `tools`: local MySQL runtime, excluded from Git.
 
-## Using an existing MySQL server
+The local MySQL port is `3307`. Keep `.runtime/mysql-data` to preserve saved supplier details. Only the supplier-contact prototype is implemented.
 
-Run `database/schema.sql`, create a user with `SELECT, UPDATE` permissions on `eventplanner.suppliers`, and copy `config/database.properties.example` to `config/database.properties` with your connection settings. Then run `scripts/start-server.ps1` and `scripts/start-client.ps1` separately instead of the demo script.
+## External code
 
-Only Part D is implemented. Search, registration, bookings, payments and other EventPlanner use cases are outside this prototype. It is intended for a local demonstration.
+The OCSF 2.12 classes retain their original author and license notices. Framework reference: https://www.site.uottawa.ca/school/research/lloseng/supportMaterial/ocsf/ocsf.html
+
+MySQL Connector/J 9.1.0 supplies the JDBC driver. The local MySQL Community Server distribution retains its original license files under `tools`.

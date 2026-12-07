@@ -14,7 +14,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
-public class SupplierView extends BaseView {
+public class SupplierView extends JFrame {
     private final JTextField hostField = new JTextField(12);
     private final JTextField portField = new JTextField(5);
     private final JButton connectButton = new JButton("Sign in");
@@ -43,7 +43,6 @@ public class SupplierView extends BaseView {
         super("EventPlanner - group 7");
         hostField.setText(host);
         portField.setText(String.valueOf(port));
-        nameControls();
         JPanel mainPanel = new JPanel(new BorderLayout(15, 15));
         mainPanel.setBorder(new EmptyBorder(15, 15, 15, 15));
         mainPanel.add(createConnectionPanel(), BorderLayout.NORTH);
@@ -234,17 +233,4 @@ public class SupplierView extends BaseView {
         }
     }
 
-    private void nameControls() {
-        hostField.setName("host");
-        portField.setName("port");
-        connectButton.setName("connect");
-        refreshButton.setName("refresh");
-        saveButton.setName("save");
-        contactField.setName("contactName");
-        phoneField.setName("phone");
-        emailField.setName("email");
-        addressField.setName("address");
-        supplierTable.setName("suppliers");
-        statusLabel.setName("status");
-    }
 }

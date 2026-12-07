@@ -7,9 +7,7 @@ import java.util.concurrent.*;
 
 public final class EventPlannerClient extends AbstractClient {
     private final ConcurrentMap<UUID, CompletableFuture<Response>> pendingResponses = new ConcurrentHashMap<>();
-    private volatile Runnable disconnected = () -> { };
     public EventPlannerClient(String host, int port) { super(host, port); }
-    public void onDisconnected(Runnable callback) { disconnected = callback; }
 
     public CompletableFuture<Response> sendRequest(Request request) {
         CompletableFuture<Response> future = new CompletableFuture<>();
@@ -29,6 +27,6 @@ public final class EventPlannerClient extends AbstractClient {
      protected void connectionClosed() { failPendingResponses(new IOException("Connection closed")); }
     private void failPendingResponses(Exception e) {
         pendingResponses.values().forEach(future -> future.completeExceptionally(e));
-        pendingResponses.clear(); disconnected.run();
+        pendingResponses.clear();
     }
 }
