@@ -32,12 +32,12 @@ class PrototypeGuiTest {
             edt(() -> table().setRowSelectionInterval(0, 0));
             edt(() -> assertEquals(original.contactName(), text("contactName").getText()));
             edt(() -> text("email").setText("invalid")); click("save");
-            edt(() -> assertTrue(label("status").getText().contains("דוא״ל")));
+            edt(() -> assertTrue(label("status").getText().contains("email")));
             assertEquals(original.email(), dao.findAll().get(0).email());
             click("refresh"); await(() -> button("refresh").isEnabled());
             edt(() -> assertEquals(original.email(), text("email").getText()));
             edt(() -> text("phone").setText("052-765-4321")); click("save");
-            await(() -> button("refresh").isEnabled() && label("status").getText().startsWith("פרטי הקשר נשמרו"));
+            await(() -> button("refresh").isEnabled() && label("status").getText().startsWith("Contact details saved"));
             assertEquals("052-765-4321", dao.findAll().get(0).phone());
             edt(() -> assertEquals("052-765-4321", table().getValueAt(0, 4)));
             edt(() -> text("phone").setText(original.phone())); click("save");

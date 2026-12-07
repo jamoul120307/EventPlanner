@@ -14,9 +14,9 @@ CREATE TABLE IF NOT EXISTS suppliers (
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 INSERT IGNORE INTO suppliers (id, name, category, city, contact_name, phone, email, address) VALUES
-(1, 'גן הרימון', 'אולם וגן אירועים', 'חיפה', 'נועה לוי', '050-000-0101', 'noa@rimon.example', 'דרך הים 12, חיפה'),
-(2, 'אור בפריים', 'צילום', 'תל אביב', 'איתי כהן', '050-000-0102', 'itai@frame.example', 'רחוב הרצל 24, תל אביב'),
-(3, 'קצב הערב', 'מוזיקה ותקליטנות', 'חיפה', 'דניאל רז', '050-000-0103', 'daniel@rhythm.example', 'שדרות הנשיא 18, חיפה'),
-(4, 'טעם של חג', 'קייטרינג', 'נתניה', 'מיה הדר', '050-000-0104', 'maya@taste.example', 'רחוב הנרקיס 7, נתניה'),
-(5, 'פרחי העונה', 'עיצוב ופרחים', 'ירושלים', 'יעל גפן', '050-000-0105', 'yael@flowers.example', 'רחוב הגפן 15, ירושלים'),
-(6, 'רגע מתוק', 'עוגות וקינוחים', 'נצרת', 'רוני חורי', '050-000-0106', 'roni@sweet.example', 'רחוב המעיין 9, נצרת');
+(1, 'Rimon Garden', 'Event venue and garden', 'Haifa', 'Noa Levi', '050-000-0101', 'noa@rimon.example', '12 Sea Road, Haifa'),
+(2, 'Light in Frame', 'Photography', 'Tel Aviv', 'Itai Cohen', '050-000-0102', 'itai@frame.example', '24 Herzl Street, Tel Aviv'),
+(3, 'Evening Rhythm', 'Music and DJ services', 'Haifa', 'Daniel Raz', '050-000-0103', 'daniel@rhythm.example', '18 Hanassi Boulevard, Haifa'),
+(4, 'Holiday Taste', 'Catering', 'Netanya', 'Maya Hadar', '050-000-0104', 'maya@taste.example', '7 Narcissus Street, Netanya'),
+(5, 'Seasonal Flowers', 'Design and flowers', 'Jerusalem', 'Yael Gefen', '050-000-0105', 'yael@flowers.example', '15 Vine Street, Jerusalem'),
+(6, 'Sweet Moment', 'Cakes and desserts', 'Nazareth', 'Roni Khoury', '050-000-0106', 'roni@sweet.example', '9 Spring Street, Nazareth');

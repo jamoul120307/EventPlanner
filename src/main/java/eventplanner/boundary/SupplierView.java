@@ -20,18 +20,17 @@ import java.util.concurrent.TimeUnit;
 public class SupplierView extends BaseView {
     private final JTextField hostField = new JTextField(12);
     private final JTextField portField = new JTextField(5);
-    private final JButton connectButton = new JButton("התחברות");
-    private final JButton refreshButton = new JButton("רענון רשימה");
-    private final JButton saveButton = new JButton("שמירת פרטי קשר");
+    private final JButton connectButton = new JButton("Sign in");
+    private final JButton refreshButton = new JButton("Refresh");
+    private final JButton saveButton = new JButton("save contact details");
     private final JTextField contactField = new JTextField(20);
     private final JTextField phoneField = new JTextField(20);
     private final JTextField emailField = new JTextField(20);
     private final JTextField addressField = new JTextField(20);
-    private final JLabel statusLabel = new JLabel("לחצו על התחברות לטעינת הספקים.");
-    private final JLabel supplierLabel = new JLabel("בחרו ספק מהרשימה");
+    private final JLabel statusLabel = new JLabel("Click Sign in to load suppliers");
+    private final JLabel supplierLabel = new JLabel("Choose a supplier from the list");
     private final DefaultTableModel tableModel = new DefaultTableModel(
-            new String[]{"ספק", "תחום", "עיר", "איש קשר", "טלפון", "דוא״ל"}, 0) {
-        @Override
+            new String[]{"Supplier", "Category", "City", "Contact Person", "Phone", "Email"}, 0) {
         public boolean isCellEditable(int row, int column) {
             return false;
         }
@@ -44,7 +43,7 @@ public class SupplierView extends BaseView {
     private boolean updatingTable;
 
     public SupplierView(String host, int port) {
-        super("EventPlanner - ניהול ספקים - קבוצה 7");
+        super("EventPlanner - group 7");
         hostField.setText(host);
         portField.setText(String.valueOf(port));
         nameControls();
@@ -57,7 +56,7 @@ public class SupplierView extends BaseView {
         mainPanel.add(createContactPanel(), BorderLayout.LINE_END);
         mainPanel.add(statusLabel, BorderLayout.SOUTH);
         setContentPane(mainPanel);
-        applyComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         for (JTextField field : List.of(hostField, portField, phoneField, emailField)) {
             field.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         }
@@ -72,7 +71,7 @@ public class SupplierView extends BaseView {
         });
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
-            @Override
+
             public void windowClosing(WindowEvent event) {
                 if (busy) {
                     return;
@@ -91,9 +90,9 @@ public class SupplierView extends BaseView {
 
     private JPanel createConnectionPanel() {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        panel.add(new JLabel("כתובת השרת"));
+        panel.add(new JLabel("Server Address"));
         panel.add(hostField);
-        panel.add(new JLabel("יציאה"));
+        panel.add(new JLabel("Port"));
         panel.add(portField);
         panel.add(connectButton);
         panel.add(refreshButton);
@@ -103,10 +102,10 @@ public class SupplierView extends BaseView {
     private JPanel createContactPanel() {
         JPanel fieldsPanel = new JPanel(new GridLayout(0, 1, 5, 5));
         fieldsPanel.add(supplierLabel);
-        addField(fieldsPanel, "שם איש הקשר", contactField);
-        addField(fieldsPanel, "טלפון", phoneField);
-        addField(fieldsPanel, "דוא״ל", emailField);
-        addField(fieldsPanel, "כתובת", addressField);
+        addField(fieldsPanel, "Contact name", contactField);
+        addField(fieldsPanel, "Phone", phoneField);
+        addField(fieldsPanel, "Email", emailField);
+        addField(fieldsPanel, "Address", addressField);
         fieldsPanel.add(saveButton);
         JPanel panel = new JPanel(new BorderLayout());
         panel.add(fieldsPanel, BorderLayout.NORTH);
@@ -129,7 +128,7 @@ public class SupplierView extends BaseView {
                 throw new NumberFormatException();
             }
         } catch (NumberFormatException exception) {
-            statusLabel.setText("הזינו כתובת שרת ויציאה תקינה.");
+            statusLabel.setText("Enter a valid server address and port");
             return;
         }
         runInBackground(() -> {
@@ -160,19 +159,17 @@ public class SupplierView extends BaseView {
 
     private void runInBackground(Callable<Response> task) {
         busy = true;
-        statusLabel.setText("מתבצעת פנייה לשרת...");
+        statusLabel.setText("Sending request to server...");
         updateButtons();
         new SwingWorker<Response, Void>() {
-            @Override
             protected Response doInBackground() throws Exception {
                 return task.call();
             }
-            @Override
             protected void done() {
                 try {
                     showResponse(get());
                 } catch (Exception exception) {
-                    statusLabel.setText("לא התקבלה תשובה. בדקו שהשרת פועל והתחברו מחדש. לאחר ניסיון שמירה, רעננו את הרשימה.");
+                    statusLabel.setText("No response received. Check that the server is running and reconnect. After attempting to save, refresh the list.");
                 } finally {
                     busy = false;
                     updateButtons();
@@ -181,7 +178,6 @@ public class SupplierView extends BaseView {
         }.execute();
     }
 
-    @Override
     public void showResponse(Response response) {
         statusLabel.setText(response.message());
         if (!response.success()) {
@@ -210,7 +206,7 @@ public class SupplierView extends BaseView {
 
     private void displaySupplier(Supplier supplier) {
         selectedSupplier = supplier;
-        supplierLabel.setText(supplier == null ? "בחרו ספק מהרשימה" : supplier.name());
+        supplierLabel.setText(supplier == null ? "Choose supplier from the list" : supplier.name());
         contactField.setText(supplier == null ? "" : supplier.contactName());
         phoneField.setText(supplier == null ? "" : supplier.phone());
         emailField.setText(supplier == null ? "" : supplier.email());

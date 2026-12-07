@@ -24,13 +24,13 @@ class PrototypeIntegrationTest {
             firstClient.openConnection(); secondClient.openConnection();
             Response list = send(firstClient, Request.list()); assertTrue(list.success()); assertTrue(list.suppliers().size() >= 6);
             original = list.suppliers().get(0);
-            ContactUpdate update = new ContactUpdate(original.id(), "בדיקת שמירה ' SQL", "052-765-4321", "saved@example.com", "רחוב בדיקה 42, חיפה");
+            ContactUpdate update = new ContactUpdate(original.id(), "Save test ' SQL", "052-765-4321", "saved@example.com", "42 Test Street, Haifa");
             Response saved = send(firstClient, Request.update(update)); assertTrue(saved.success());
             Supplier fresh = saved.suppliers().stream().filter(s -> s.id() == update.supplierId()).findFirst().orElseThrow();
-            assertEquals("052-765-4321", fresh.phone()); assertEquals("בדיקת שמירה ' SQL", fresh.contactName());
+            assertEquals("052-765-4321", fresh.phone()); assertEquals("Save test ' SQL", fresh.contactName());
             assertEquals("saved@example.com", dao.findAll().get(0).email());
             assertEquals(Response.Code.VALIDATION_ERROR, send(firstClient, Request.update(new ContactUpdate(fresh.id(), fresh.contactName(), "abc", fresh.email(), fresh.address()))).code());
-            assertEquals(Response.Code.NOT_FOUND, send(firstClient, Request.update(new ContactUpdate(999999, "לא קיים", "0501234567", "firstClient@example.com", "כתובת"))).code());
+            assertEquals(Response.Code.NOT_FOUND, send(firstClient, Request.update(new ContactUpdate(999999, "Not found", "0501234567", "firstClient@example.com", "Address"))).code());
             firstClient.closeConnection(); secondClient.closeConnection(); server.close();
             server = new EventPlannerServer(port, new SupplierController(new SupplierDAO(Database.fromConfiguration()))); server.listen();
             firstClient = new EventPlannerClient("127.0.0.1", port); firstClient.openConnection();

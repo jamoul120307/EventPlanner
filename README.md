@@ -1,54 +1,54 @@
-# EventPlanner - חלק ד׳, קבוצה 7
+# EventPlanner - Assignment 2, Part D, Group 7
 
-אב־טיפוס ב־Java Swing, עם שרת OCSF ומסד נתונים MySQL. המערכת מציגה שישה ספקים ומאפשרת לבחור ספק, לערוך את פרטי הקשר שלו, לשלוח עדכון לשרת ולהציג את הרשימה המעודכנת.
+A Java Swing prototype with an OCSF server and a MySQL database. It lists six suppliers, lets the user select a supplier and edit contact details, sends the update to the server, and displays the updated list.
 
-## הפעלה
+## Running the application
 
-1. פתחו את התיקייה ב־File Explorer ולחצו פעמיים על `Start EventPlanner.cmd`.
-2. בחלון הלקוח לחצו **התחברות**. ברירת המחדל היא `127.0.0.1`, יציאה `5555`.
-3. בחרו ספק בטבלה, ערכו איש קשר, טלפון, דוא״ל או כתובת ולחצו **שמירת פרטי קשר**.
-4. לחצו **רענון רשימה** כדי לטעון מחדש את הנתונים מהשרת.
-5. בסיום סגרו את הלקוח והפעילו `Stop EventPlanner.cmd`.
+1. Open this folder in File Explorer and double-click `Start EventPlanner.cmd`.
+2. Click **Sign in** to connect to the server. The default address is `127.0.0.1`, port `5555`.
+3. Select a supplier, edit the contact name, phone, email or address, and click **save contact details**.
+4. Click **Refresh** to reload the supplier list from the server.
+5. Close the client and run `Stop EventPlanner.cmd` when finished.
 
-נתוני הספקים פיקטיביים ונשמרים בין הפעלות. שינוי ספק או רענון הרשימה מחליפים את תוכן הטופס, ולכן יש לשמור לפני מעבר לספק אחר.
+Supplier data is fictional and remains saved between runs. Selecting another supplier or refreshing replaces the form contents, so save changes first. The Sign in button opens the server connection; the prototype has no account authentication.
 
-## דרישות
+## Requirements
 
-JDK 17 ומעלה. Maven נדרש לבנייה אם `target/EventPlanner.jar` אינו קיים. הסקריפטים מזהים גם את ה־JDK הכלול בהתקנת IntelliJ תחת תיקיית Programs המקומית. בהפעלה הראשונה יורדת חבילת MySQL רשמית, אם אינה קיימת כבר ב־`tools`. הבנייה הראשונה דורשת אינטרנט להורדת תלויות Maven.
+JDK 17 or later. Maven is required to build the application if `target/EventPlanner.jar` is missing. The scripts also detect the JDK bundled with IntelliJ under the local Programs folder. On the first run, the official MySQL distribution is downloaded if it is not already in `tools`. The first build needs internet access to download Maven dependencies.
 
-המסד המקומי פועל ביציאה `3307`. הנתונים נמצאים ב־`.runtime/mysql-data`. הגדרות החיבור נמצאות ב־`config/database.properties`, ונוצרות אוטומטית עם סיסמאות מקומיות אקראיות. אין להעלות סיסמאות או קובצי מסד ל־GitHub. אלו מוחרגים ב־`.gitignore`.
+The local database uses port `3307`. Its files are in `.runtime/mysql-data`. Connection settings are generated in `config/database.properties` with random local passwords. Passwords and database files are excluded from Git by `.gitignore`.
 
-## קוד
+## Source code
 
-פתחו את `pom.xml` ב־IntelliJ כפרויקט Maven. קוד Java נמצא ב־`src/main/java/eventplanner`:
+Open `pom.xml` in IntelliJ as a Maven project. Java code is in `src/main/java/eventplanner`:
 
-- `boundary/SupplierView.java`: טבלה וטופס עריכת פרטי קשר.
-- `client/EventPlannerClient.java`: תקשורת הלקוח דרך OCSF.
-- `server/EventPlannerServer.java`: קבלת בקשות וניתובן לבקר.
-- `control/SupplierController.java`: בדיקת קלט ושליחת תוצאות.
-- `entity/SupplierDAO.java`: שאילתות קריאה ועדכון ב־MySQL.
-- `entity/Database.java`: הגדרות וחיבור למסד הנתונים.
-- `protocol`: מעטפות הבקשות והתשובות.
+- `boundary/SupplierView.java`: supplier table and contact editor.
+- `client/EventPlannerClient.java`: client communication through OCSF.
+- `server/EventPlannerServer.java`: receiving requests and sending responses.
+- `control/SupplierController.java`: input validation and request handling.
+- `entity/SupplierDAO.java`: MySQL select and update statements.
+- `entity/Database.java`: database configuration and JDBC connections.
+- `protocol`: serializable request and response objects.
 
-`ClientMain` מפעיל את הלקוח; `ServerMain` מפעיל את השרת. קובץ `database/schema.sql` יוצר את הטבלה ואת שש רשומות ההדגמה. שלוש מחלקות התשתית המקוריות של OCSF נשמרות בתיקייה `ocsf`.
+`ClientMain` starts the client; `ServerMain` starts the server. `database/schema.sql` creates the supplier table and six sample records. The three required OCSF framework classes are in `ocsf`, with their original author and license notices retained as line comments.
 
-## בנייה ובדיקות
+## Building and testing
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
 ```
 
-בדיקת GUI בנוסף לבדיקות הרשת והמסד:
+To include the GUI test:
 
 ```powershell
 mvn test -Deventplanner.integration=true -Deventplanner.gui=true
 ```
 
-בדיקות האינטגרציה משתמשות ב־MySQL אמיתי, בודקות שמירה וקריאה לאחר הפעלה מחדש של השרת ומשחזרות את פרטי הספק בסיום. יש להריצן על מסד ההדגמה בלבד.
+Integration tests use real MySQL, check saving and reading after a server restart, and restore the supplier's contact details afterward. Run them against the demonstration database only.
 
-## שרת MySQL קיים
+## Using an existing MySQL server
 
-הריצו בו את `database/schema.sql`, צרו משתמש עם הרשאות `SELECT, UPDATE` לטבלת `eventplanner.suppliers`, והעתיקו את `config/database.properties.example` לשם `config/database.properties` עם ההגדרות שלכם. לאחר מכן הפעילו בנפרד את `scripts/start-server.ps1` ואת `scripts/start-client.ps1` במקום את סקריפט ההדגמה.
+Run `database/schema.sql`, create a user with `SELECT, UPDATE` permissions on `eventplanner.suppliers`, and copy `config/database.properties.example` to `config/database.properties` with your connection settings. Then run `scripts/start-server.ps1` and `scripts/start-client.ps1` separately instead of the demo script.
 
-מומש רק חלק ד׳. חיפוש, הרשמה, הזמנות, תשלומים ושאר תרחישי המערכת אינם כלולים באב־הטיפוס. המערכת מיועדת להדגמה מקומית.
+Only Part D is implemented. Search, registration, bookings, payments and other EventPlanner use cases are outside this prototype. It is intended for a local demonstration.

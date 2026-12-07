@@ -21,14 +21,14 @@ public final class EventPlannerClient extends AbstractClient {
         catch (IOException e) { future.completeExceptionally(e); }
         return future;
     }
-    @Override protected void handleMessageFromServer(Object message) {
+     protected void handleMessageFromServer(Object message) {
         if (message instanceof Response response && response.requestId() != null) {
             CompletableFuture<Response> future = pendingResponses.remove(response.requestId());
             if (future != null) future.complete(response);
         }
     }
-    @Override protected void connectionException(Exception e) { failPendingResponses(e); }
-    @Override protected void connectionClosed() { failPendingResponses(new IOException("Connection closed")); }
+     protected void connectionException(Exception e) { failPendingResponses(e); }
+     protected void connectionClosed() { failPendingResponses(new IOException("Connection closed")); }
     private void failPendingResponses(Exception e) {
         pendingResponses.values().forEach(future -> future.completeExceptionally(e));
         pendingResponses.clear(); disconnected.run();
