@@ -1,5 +1,6 @@
 package server;
 
+import shared.ContactValidator;
 import client.ContactUpdate;
 import client.Request;
 import client.Response;
@@ -28,7 +29,7 @@ public final class SupplierController {
 
     private Response update(Request request) throws SQLException {
         ContactUpdate update = request.update();
-        String error = validate(update);
+        String error = ContactValidator.validate(update);
         if (error != null) return Response.error(request.id(), Response.Code.VALIDATION_ERROR, error);
         ContactUpdate contact = new ContactUpdate(update.supplierId(), update.contactName().strip(),
                 update.phone().strip(), update.email().strip(), update.address().strip());
@@ -38,15 +39,4 @@ public final class SupplierController {
         return Response.ok(request.id(), "Contact details saved successfully.", supplierDAO.findAll());
     }
 
-    public static String validate(ContactUpdate contact) {
-        if (contact == null || contact.supplierId() <= 0) return "Select a valid supplier.";
-        if (empty(contact.contactName()) || contact.contactName().strip().length() > 100) return "Enter a contact name (up to 100 characters)";
-        if (empty(contact.phone()) || contact.phone().strip().length() > 30 || !contact.phone().strip().matches("\\+?[0-9 ()-]+")) return "Enter a valid phone number.";
-        int phoneDigits = contact.phone().replaceAll("[^0-9]", "").length();
-        if (phoneDigits != 10) return "The phone number must contain 10 digits";
-        if (empty(contact.email()) || contact.email().strip().length() > 254 || !contact.email().strip().matches("[^\\s@]+@[^\\s@.]+(?:\\.[^\\s@.]+)+")) return "Enter a valid email address, for example name@example.com.";
-        if (empty(contact.address()) || contact.address().strip().length() > 255) return "Enter an address (up to 255 characters).";
-        return null;
-    }
-    private static boolean empty(String value) { return value == null || value.isBlank(); }
 }

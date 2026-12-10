@@ -1,6 +1,6 @@
 package client;
 
-import server.SupplierController;
+import shared.ContactValidator;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
@@ -145,7 +145,7 @@ public class SupplierView extends JFrame {
         }
         ContactUpdate update = new ContactUpdate(selectedSupplier.id(), contactField.getText(),
                 phoneField.getText(), emailField.getText(), addressField.getText());
-        String error = SupplierController.validate(update);
+        String error = ContactValidator.validate(update);
         if (error != null) {
             statusLabel.setText(error);
             return;
